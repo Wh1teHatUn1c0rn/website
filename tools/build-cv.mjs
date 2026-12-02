@@ -14,7 +14,7 @@ const sandbox = { window: {} };
 vm.createContext(sandbox);
 vm.runInContext(readFileSync(join(root, 'data.js'), 'utf8'), sandbox);
 const D = sandbox.window.OUC;
-const { LINKS, PROFILE, SINCE, ABOUT, EDUCATION, TRAINING, STACK, SKILL_MATRIX, EXPERIENCE,
+const { LINKS, PROFILE, SINCE, EDUCATION, TRAINING, STACK, SKILL_MATRIX, EXPERIENCE,
   INTERVIEWS, CERTS, ASSESSMENTS, PROJECTS, RECOMMENDATIONS } = D;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -27,6 +27,9 @@ const t = (s) => esc(text(s));
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
   'October', 'November', 'December'];
 const sinceText = ([y]) => String(y);
+// month names are lower case in the terminal; a CV capitalises them
+const caps = (s) => s.replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/g,
+  (m) => m[0].toUpperCase() + m.slice(1));
 const host = (url) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
 const employer = EXPERIENCE[0].org.split(',')[0];
 
@@ -38,7 +41,7 @@ const person = {
   name: PROFILE.name,
   alternateName: PROFILE.name.normalize('NFD').replace(/[̀-ͯ]/g, ''),
   jobTitle: PROFILE.title,
-  description: text(ABOUT[0]),
+  description: text(PROFILE.summary),
   url: LINKS.site,
   email: 'mailto:' + LINKS.email,
   address: { '@type': 'PostalAddress', addressLocality: PROFILE.city, addressCountry: PROFILE.countryCode },
@@ -66,7 +69,8 @@ const section = (id, title, body) => `
 ${body}
     </section>`;
 
-const experience = EXPERIENCE.map((job) => `      <article class="entry">
+// career highlights only: the roles marked highlight in data.js
+const experience = EXPERIENCE.filter((job) => job.highlight).map((job) => `      <article class="entry">
         <p class="when">${t(job.when)}</p>
         <div>
           <h3>${t(job.role)} <span class="org">${t(job.org)}</span></h3>${job.points.length ? `
@@ -107,13 +111,16 @@ ${EDUCATION.map((e) => `        <dt>Education</dt>\n        <dd>${esc(e.school)}
         <dd>${INTERVIEWS.map(([label, url]) => `<a href="${esc(url)}">${esc(label)}</a>`).join('<br>')}</dd>
       </dl>`;
 
+// the letters in full, word for word
 const recommendations = RECOMMENDATIONS.map((r) => `      <figure class="quote">
-        <blockquote><p>${t(r.quote[0])}</p></blockquote>
-        <figcaption>${t(r.who)}, ${t(r.role)}</figcaption>
+        <blockquote>
+${r.letter.map((p) => `          <p>${t(p)}</p>`).join('\n')}
+        </blockquote>
+        <figcaption><span class="who">${t(r.who)}</span>, ${esc(caps(text(r.role)))}. ${esc(caps(text(r.note[0].toUpperCase() + r.note.slice(1))))}.</figcaption>
       </figure>`).join('\n');
 
-// the CV's profile: what I do now and outside work; the career story is the Experience section
-const profile = [ABOUT[0], ABOUT[ABOUT.length - 1]];
+// the CV's profile: the short summary; the career story is the Experience section
+const profile = [PROFILE.summary];
 
 const since = `IT since ${sinceText(SINCE.it)}, security since ${sinceText(SINCE.security)}, offensive security since ${MONTHS[SINCE.offensive[1]]} ${SINCE.offensive[0]}.`;
 

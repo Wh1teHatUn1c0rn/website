@@ -140,10 +140,12 @@ p { margin: 0 0 12px; max-width: 78ch; }
 .projects li { padding: 8px 0; break-inside: avoid; }
 .projects p { margin: 2px 0 0; color: var(--muted); }
 
-.quote { margin: 0 0 18px; break-inside: avoid; }
+.quote { margin: 0 0 30px; }
 .quote blockquote { margin: 0; padding-left: 2ch; border-left: 1px solid var(--rule); }
-.quote blockquote p { margin: 0; }
-.quote figcaption { margin-top: 6px; padding-left: 2ch; color: var(--faint); font-size: 13px; }
+.quote blockquote p { margin: 0 0 10px; }
+.quote blockquote p:last-child { margin-bottom: 0; }
+.quote figcaption { margin-top: 10px; padding-left: 2ch; color: var(--faint); font-size: 13px; break-before: avoid; }
+.quote figcaption .who { color: var(--muted); font-weight: 600; }
 
 .foot { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--faint); font-size: 13px; }
 
@@ -174,7 +176,8 @@ p { margin: 0 0 12px; max-width: 78ch; }
   .entry li { margin: 0; }
   .pairs { gap: 4px 18px; }
   .projects li { padding: 3px 0; }
-  .quote { margin-bottom: 8px; }
+  .quote { margin-bottom: 14px; }
+  .quote blockquote p { margin-bottom: 5px; }
   .entry .when, .pairs dt, .quote figcaption { font-size: 8.5pt; }
   a { text-decoration: none; }
 }

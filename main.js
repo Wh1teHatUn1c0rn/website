@@ -37,7 +37,7 @@
 
   const TOKEN = /<<([^|>]+)(?:\|([^>]+))?>>|\[\[([^|\]]+)\|([^\]]+)\]\]|\{\{([\w-]+):([^}]*)\}\}/g;
   const SAFE_URL = /^https:\/\/\S+$/;
-  const SITE_PATH = /^\/[\w./-]*$/;   // a page on this site, e.g. /cv
+  const SITE_PATH = /^\/[\w./#-]*$/;   // a page on this site, e.g. /cv or /cv#recommendations
 
   function cmdButton(cmd, label) {
     const b = el('button', 'cmd', label || cmd);
@@ -547,6 +547,7 @@
       line('{{f:' + r.note + '}}', '', box);
     });
     gap();
+    line('{{f:# the letters in full:}} [[/cv#recommendations|offsecvukmarkovic.com/cv]]');
     line('{{f:# learn with me:}} <<mentoring>>  {{f:work with me:}} <<scope>>');
   });
 

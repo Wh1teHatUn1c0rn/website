@@ -21,6 +21,8 @@ window.OUC = {
     country: 'Serbia',
     countryCode: 'RS',
     motto: 'hack to secure',
+    // the CV's summary
+    summary: 'I break into web applications, networks and infrastructure for a living, so attackers don’t get there first. At cadooz GmbH I run penetration tests and look after the defenses they are aimed at; outside work I mentor people learning security from scratch and build open source security tools.',
   },
 
   // [year, month], month 0-based: IT since Jan 2016, security since Jan 2018, offensive since Dec 2020
@@ -81,6 +83,7 @@ window.OUC = {
       when: 'dec 2023 – now',
       role: 'IT Security Engineer',
       org: 'cadooz GmbH, remote',
+      highlight: true,   // on the CV
       points: [
         'Web application and infrastructure penetration tests.',
         'WAF and server security.',
@@ -93,6 +96,7 @@ window.OUC = {
       when: 'dec 2022 – now',
       role: 'Mentor',
       org: 'volunteer',
+      highlight: true,   // on the CV
       points: [
         'Teaching people interested in hacking and cyber security from scratch.',
         'Program: networking, Linux and Windows administration, DevOps fundamentals, Python, a hands-on hacking module, data protection and compliance.',
@@ -103,6 +107,7 @@ window.OUC = {
       when: 'oct 2021 – apr 2023',
       role: 'Penetration Tester, offense and defense',
       org: 'ExamRoom.AI, Belgrade',
+      highlight: true,   // on the CV
       points: [
         'Full pentests of web applications and network infrastructure.',
         'Code analysis and cloud security on AWS; worked with DevOps on GitLab and AWS.',
@@ -116,6 +121,7 @@ window.OUC = {
       when: 'dec 2020 – oct 2021',
       role: 'Ethical Hacker, red team',
       org: 'Zoneman d.o.o., Belgrade',
+      highlight: true,   // on the CV
       points: [
         'Recon, user enumeration, database brute-forcing, internal and external network scanning.',
         'Network sniffing and packet analysis, with exploitation on request.',
@@ -243,6 +249,11 @@ window.OUC = {
         'He can communicate the smallest technical details to engineers and the big picture to business leads.',
         'He definitely leads by example.',
       ],
+      // the whole letter, word for word (greeting, sign-off and contact details left out)
+      letter: [
+        'Vuk is an extraordinary expert able to give you a solution you never thought of!',
+        'He is a great pentest engineer in security that has a wide range of skills, deep knowledge in many technical fields as well as a managerial and entrepreneurial mind. Man of engineers/security/developers/managers/ business vision. He has a congenial approach when communicating with people and understands the business’s aesthetic side. He can communicate the smallest technical details to engineers and the big picture to business leads. He is the only pentest engineer I know who is the first in the office and the last to leave. He definitely leads by example. I highly recommend Vuk to any company or initiative that wants to go to the next level. Most of all, It is a pleasure to work with him.',
+      ],
     },
     {
       who: 'Tamara Zarić',
@@ -250,6 +261,14 @@ window.OUC = {
       note: 'letter of recommendation, august 2023',
       quote: [
         'It’s OK not to know some things, but in most cases you won’t just get a straight answer. He will make you get to it yourself, and without fail, you will.',
+        'Working with Vuk, there is no doubt that you would be working alongside someone incredibly knowledgeable, driven, and meticulous.',
+      ],
+      // the whole letter, word for word (greeting, sign-off and contact details left out)
+      letter: [
+        'I’m quite pleased to have the opportunity to write this letter, as there is no one more deserving of it than Vuk. I met him in November 2022, when he took me under his wing and selflessly started teaching me everything he knows.',
+        'When we met and I expressed my interest in getting into the Cyber Security space, he first assessed my level of general knowledge within the IT industry. As he always says, one must always cover the basics first. He also examined the way I think through examples of real-life scenarios. Finally, he created a curriculum tailored to my interests, career goals, learning style, and pace. This kind of individual approach is probably something that I appreciate the most about our classes.',
+        'Once we divided my learning path into actionable milestones, we started meeting on a regular basis, and he makes an effort to have our sessions last for several hours if needed. And not one second of it is boring! There is a lot of theory to cover when you’re just a beginner, but it is also mixed with practical exercises, quizzes, presentations, and fun facts. He also allows me to modify the pace and the content of our sessions as needed, depending on where I got stuck or what peaked my interest the most. But what I find most helpful are moments where he makes me think and get creative. It’s OK not to know some things, but in most cases you won’t just get a straight answer. He will make you get to it yourself, and without fail, you will.',
+        'I already started applying for junior-level positions across the industry. I even got several different assignments at my current job related to Data Protection and Compliance. We surpassed a couple of my milestones already, in a seemingly very short amount of time.',
         'Working with Vuk, there is no doubt that you would be working alongside someone incredibly knowledgeable, driven, and meticulous.',
       ],
     },
@@ -260,6 +279,13 @@ window.OUC = {
       quote: [
         'Vuk’s approach as mentor is phenomenal.',
         'I find Vuk’s teaching very beneficial to me as I am confident that with each new week my skills are exponentially increasing, and confidence and interest are growing bigger.',
+      ],
+      // the whole letter, word for word (greeting, sign-off and contact details left out)
+      letter: [
+        'I first met Vuk about 10 years ago. We had a common interest in computer science and programming languages. Vuk had exceptional commitment and willingness to learn about new things and technologies and that is still ongoing.',
+        'Recently I expressed interest in cybersecurity and Vuk agreed on becoming my mentor. As someone who enrolled in a computer science program at university, I can say that I know a lot about modern technology, however Vuk’s approach as mentor is phenomenal. He explained how every detail is important and how crucial it is to know both hardware and software before getting seriously into this topic. We have several hours long session every week, where we make a recap of everything that I learnt so far after which we build up new knowledge and exposure to technologies used in cybersecurity. What I think is the most efficient method of teaching that Vuk is practicing is that he is letting me make my own conclusion and to figure out the logic behind something by myself.',
+        'I find Vuk’s teaching very beneficial to me as I am confident that with each new week my skills are exponentially increasing, and confidence and interest are growing bigger. Methodology and materials used, combined with carefully picked topics that are to be covered is what outshines other learning courses I have tried so far. Not only that he is able to transfer his knowledge adequately, but he is also able to inspire me to think as a cybersecurity professional which I believe is imperative in professions like this.',
+        'With a lot of patience and devotion, Vuk’s approach to teaching matters that he knows very well is exceptional. There is no doubt that Vuk’s level of professionalism and knowledge in this industry would be very useful to whoever is following his tracks as he is always willing to help and provide support to those who need advice or assistance.',
       ],
     },
   ],
