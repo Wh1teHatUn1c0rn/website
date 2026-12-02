@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vuk Markovic | Offensive Unicorn Crew terminal</title>
+  <meta name="description" content="Vuk Markovic, Offensive Unicorn Crew. Application security engineer and penetration tester in Belgrade. Hack to secure.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.rss2json.com https://hn.algolia.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#07060d">
+  <link rel="canonical" href="https://www.offsecvukmarkovic.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.offsecvukmarkovic.com/">
+  <meta property="og:site_name" content="Offensive Unicorn Crew">
+  <meta property="og:title" content="vuk/markovic: hack to secure">
+  <meta property="og:description" content="Application security engineer and penetration tester. Open the terminal and type help.">
+  <meta property="og:image" content="https://www.offsecvukmarkovic.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="vuk/markovic beside the Offensive Unicorn Crew logo drawn in hex characters, with a terminal prompt reading hack --to secure">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="vuk/markovic: hack to secure">
+  <meta name="twitter:description" content="Application security engineer and penetration tester. Open the terminal and type help.">
+  <meta name="twitter:image" content="https://www.offsecvukmarkovic.com/og.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="logo.png" as="image">
+  <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="violet">
+  <canvas id="horizon" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <button class="mark" type="button" data-cmd="whoami" aria-label="vuk/markovic: run whoami">
+      <img class="mark-logo" src="logo.png" width="14" height="36" alt="">
+      <span>vuk<b>/</b>markovic</span>
+    </button>
+
+    <nav class="links" aria-label="Elsewhere">
+      <button type="button" data-cmd="projects">projects</button>
+      <a href="https://www.linkedin.com/in/vuk-markovic-3103a9420/" target="_blank" rel="noopener noreferrer">linkedin</a>
+      <a href="https://www.youtube.com/@OffensiveUnicornCrew" target="_blank" rel="noopener noreferrer">youtube</a>
+      <a href="https://github.com/Wh1teHatUn1c0rn" target="_blank" rel="noopener noreferrer">github</a>
+    </nav>
+
+    <button class="hire" type="button" data-cmd="scope">request a test</button>
+
+    <button class="sos" type="button" data-cmd="sos" aria-label="SOS: hacked right now? Run the incident checklist">
+      SOS
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+        <path d="M12 3 22 20H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M12 9.5v5M12 16.8v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <aside class="wire" aria-label="Live cyber attack headlines">
+    <button class="wire-label" type="button" data-cmd="news" aria-label="Open the live news feed in the terminal"><span class="dot" aria-hidden="true"></span>live</button>
+    <div class="wire-track">
+      <div class="wire-reel" id="wire-reel"><span class="wire-msg">tapping the wire...</span></div>
+    </div>
+  </aside>
+
+  <aside class="quotes" id="quotes" aria-label="Quote" hidden>
+    <p class="q-cmd" aria-hidden="true"><span class="q-sym">$</span> fortune -o</p>
+    <blockquote class="q-body">
+      <p class="q-text"><span class="visually-hidden" id="q-full"></span><span id="q-typed" aria-hidden="true"></span><span class="q-caret" aria-hidden="true"></span></p>
+      <footer class="q-who" id="q-who"></footer>
+    </blockquote>
+    <p class="q-note" id="q-note"></p>
+  </aside>
+
+  <main class="stage">
+    <section class="term" aria-label="Terminal">
+      <div class="term-bar">
+        <span class="title">vuk@unicorn: ~</span>
+        <span class="dim" id="size">zsh</span>
+      </div>
+
+      <div class="screen" id="screen">
+        <div id="output" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <form class="prompt-line" id="prompt-form" autocomplete="off">
+          <label for="cmd" class="prompt"><span class="u">vuk</span><span class="at">@</span><span class="h">unicorn</span><span class="at">:</span><span class="p">~</span><span class="sym">$</span><span class="visually-hidden"> type a command, for example help</span></label>
+          <input id="cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-describedby="cmd-hint">
+          <span id="cmd-hint" class="visually-hidden">Type help and press Enter to list commands. Tab completes, arrow up recalls history.</span>
+        </form>
+      </div>
+
+      <nav class="tmux" aria-label="Sections">
+        <span class="session">ouc</span>
+        <button type="button" data-cmd="whoami">1:whoami</button>
+        <button type="button" data-cmd="about">2:about</button>
+        <button type="button" data-cmd="experience">3:experience</button>
+        <button type="button" data-cmd="skills">4:skills</button>
+        <button type="button" data-cmd="projects">5:projects</button>
+        <button type="button" data-cmd="news">6:news</button>
+        <button type="button" data-cmd="findings">7:findings</button>
+        <button type="button" data-cmd="contact">8:contact</button>
+        <span class="right"><span class="uptime">up</span><span id="clock"></span></span>
+      </nav>
+    </section>
+
+    <noscript>
+      <div class="nojs">
+        <h1>Vuk Markovic</h1>
+        <p>Offensive Unicorn Crew. Application security engineer, penetration tester, mentor. Hack to secure.</p>
+        <p>
+          <a href="https://www.linkedin.com/in/vuk-markovic-3103a9420/">LinkedIn</a>,
+          <a href="https://www.youtube.com/@OffensiveUnicornCrew">YouTube</a>,
+          <a href="https://github.com/Wh1teHatUn1c0rn">GitHub</a>
+        </p>
+        <p>The terminal needs JavaScript. Turn it on to look around.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

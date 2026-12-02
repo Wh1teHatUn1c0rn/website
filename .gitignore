@@ -1,0 +1,7 @@
+# operating system clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# local host tooling
+.vercel/
