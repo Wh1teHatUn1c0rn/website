@@ -2,13 +2,12 @@
 (() => {
   'use strict';
 
-  const LINKS = {
-    linkedin: 'https://www.linkedin.com/in/vuk-markovic-3103a9420/',
-    youtube: 'https://www.youtube.com/@OffensiveUnicornCrew',
-    github: 'https://github.com/Wh1teHatUn1c0rn',
-    email: 'offensiveunicorncrew@pm.me',
-    vault: 'https://drive.google.com/file/d/1RcRCpwubwTGDb-FC4cBvHUrWiIF47Rpv/view?usp=sharing',
-  };
+  // site content lives in data.js, shared with the CV page
+  const {
+    LINKS, PROFILE, SINCE, ABOUT, SIDES, EDUCATION, TRAINING,
+    STACK, SKILL_MATRIX, EXPERIENCE, INTERVIEWS, CERTS,
+    ASSESSMENTS, PROJECTS, MENTORING_HOW, RECOMMENDATIONS, MENTORING,
+  } = window.OUC;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coarse = window.matchMedia('(pointer: coarse)').matches;
@@ -38,6 +37,7 @@
 
   const TOKEN = /<<([^|>]+)(?:\|([^>]+))?>>|\[\[([^|\]]+)\|([^\]]+)\]\]|\{\{([\w-]+):([^}]*)\}\}/g;
   const SAFE_URL = /^https:\/\/\S+$/;
+  const SITE_PATH = /^\/[\w./-]*$/;   // a page on this site, e.g. /cv
 
   function cmdButton(cmd, label) {
     const b = el('button', 'cmd', label || cmd);
@@ -61,6 +61,10 @@
           a.href = m[3];
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
+          frag.append(a);
+        } else if (SITE_PATH.test(m[3])) {
+          const a = el('a', null, m[4]);
+          a.href = m[3];
           frag.append(a);
         } else {
           frag.append(m[4]);
@@ -175,192 +179,14 @@
     }).catch(() => { pre.remove(); });
   }
 
-  const STACK = [
-    ['offense', ['kali-linux', 'metasploit', 'nmap', 'burp-suite', 'owasp-zap', 'nessus', 'wireshark', 'postman', 'swagger', 'putty']],
-    ['defense', ['waf', 'qradar', 'graylog', 'darktrace', 'trend-micro', 'zscaler', 'threataware', 'crowdstrike-falcon', 'splunk', 'misp', 'snort', 'qualys', 'tenable', 'solarwinds', 'sonarqube']],
-    ['cloud', ['aws', 'azure', 'cloudflare', 'docker', 'terraform', 'ansible']],
-    ['systems', ['active-directory', 'windows', 'ubuntu', 'debian', 'centos', 'red-hat', 'raspberry-pi', 'cisco', 'apache', 'vpn']],
-    ['code', ['python', 'bash', 'powershell', 'javascript', 'jquery', 'django', 'graphql']],
-    ['data', ['mysql', 'mssql', 'mongodb', 'oracle', 'elasticsearch']],
-    ['workflow', ['git', 'github', 'gitlab', 'jira', 'confluence', 'sanity']],
-  ];
   const STACK_COUNT = STACK.reduce((n, [, tools]) => n + tools.length, 0);
 
   // whole years since a start month (month is 0-based)
   const NOW = new Date();
   const yearsSince = (y, m) => NOW.getFullYear() - y - (NOW.getMonth() < m ? 1 : 0);
-  const YEARS = yearsSince(2020, 11);     // offensive security, since Dec 2020
-  const SEC_YEARS = yearsSince(2018, 0);  // security, since Jan 2018
-  const IT_YEARS = yearsSince(2016, 0);   // IT, since Jan 2016
-
-  // Skill matrix. level: 1 learning, 2 working, 3 solid, 4 advanced, 5 expert.
-  // work / cert / code / teach: where the skill has been put to use.
-  const SKILL_MATRIX = [
-    ['web application pentesting', 5, 1, 1, 1, 1],
-    ['network & infrastructure pentesting', 5, 1, 1, 1, 1],
-    ['application security (owasp)', 4, 1, 1, 1, 0],
-    ['api security testing', 4, 1, 1, 0, 0],
-    ['phishing & social engineering', 4, 1, 0, 1, 1],
-    ['osint & reconnaissance', 4, 1, 1, 1, 0],
-    ['network & system administration', 4, 1, 0, 1, 1],
-    ['cloud security (aws, azure)', 4, 1, 0, 1, 0],
-    ['vulnerability management', 4, 1, 0, 1, 0],
-    ['security architecture & policy', 4, 1, 0, 0, 0],
-    ['scripting & automation', 4, 0, 1, 1, 1],
-    ['incident response & forensics', 3, 1, 1, 1, 0],
-    ['siem, edr & threat detection', 4, 1, 0, 0, 0],
-    ['identity, access & zero trust', 3, 1, 0, 0, 0],
-    ['compliance (iso 27001, pci dss, soc 2)', 3, 1, 0, 0, 1],
-    ['ai & llm security', 3, 0, 0, 1, 0],
-    ['mentoring & security training', 5, 1, 0, 0, 1],
-  ];
-
-  const EXPERIENCE = [
-    {
-      when: 'dec 2023 – now',
-      role: 'IT Security Engineer',
-      org: 'cadooz GmbH, remote',
-      points: [
-        'Web application and infrastructure penetration tests.',
-        'WAF and server security.',
-        'Vulnerability management and code scanning with Qualys and SonarQube.',
-        'Monitoring and detection with QRadar, Graylog and Darktrace.',
-        'Endpoint, web and asset security with Trend Micro, Zscaler and ThreatAware.',
-      ],
-    },
-    {
-      when: 'dec 2022 – now',
-      role: 'Mentor',
-      org: 'volunteer',
-      points: [
-        'Teaching people interested in hacking and cyber security from scratch.',
-        'Program: networking, Linux and Windows administration, DevOps fundamentals, Python, a hands-on hacking module, data protection and compliance.',
-      ],
-      more: '<<mentoring|the program and how to apply>>',
-    },
-    {
-      when: 'oct 2021 – apr 2023',
-      role: 'Penetration Tester, offense and defense',
-      org: 'ExamRoom.AI, Belgrade',
-      points: [
-        'Full pentests of web applications and network infrastructure.',
-        'Code analysis and cloud security on AWS; worked with DevOps on GitLab and AWS.',
-        'Monthly phishing campaigns, social engineering and security training for employees.',
-        'Security architecture and policies; reports that guided developers to good code practice.',
-        'Configured and monitored firewalls, AWS and VPN; vulnerability management with Qualys and Tenable.',
-        'Mentored junior penetration testers.',
-      ],
-    },
-    {
-      when: 'dec 2020 – oct 2021',
-      role: 'Ethical Hacker, red team',
-      org: 'Zoneman d.o.o., Belgrade',
-      points: [
-        'Recon, user enumeration, database brute-forcing, internal and external network scanning.',
-        'Network sniffing and packet analysis, with exploitation on request.',
-        'Phishing campaigns, confidentiality agreements and client reports.',
-        'Daily research on NIST, CVSS scoring, OWASP and the OWASP API Top 10.',
-      ],
-    },
-    {
-      when: 'jan 2018 – dec 2020',
-      role: 'Cyber Security Analyst',
-      org: 'JustTechServices d.o.o., Belgrade',
-      points: [],
-    },
-    {
-      when: 'feb 2017 – jan 2018',
-      role: 'System Network Administrator',
-      org: 'JustTechServices d.o.o., Belgrade',
-      points: [],
-    },
-    {
-      when: 'jan 2016 – feb 2017',
-      role: 'Help Desk Specialist',
-      org: 'ProVoda d.o.o., Belgrade',
-      points: [],
-    },
-  ];
-
-  const INTERVIEWS = [
-    ['Pentest-Tools.com: Offensive security pros share how ChatGPT impacts their work',
-      'https://pentest-tools.com/blog/offensive-security-pros-chatgpt-impact-work'],
-  ];
-
-  const CERTS = [
-    'Linux Foundation: Developing Secure Software (LFD121)',
-    'CompTIA PenTest+ (TryHackMe)',
-    'EC-Council CodeRed: EHE, DFE, NDE, OSINT T2',
-    'API University: API Penetration Testing',
-    'HackerRank: Problem Solving (Advanced)',
-  ];
-
-  const ASSESSMENTS = 'web application, network, database, physical and APT assessments; ISO 27001, PCI DSS, HIPAA, SOC 1 and SOC 2 audits; blockchain; code analysis; security architecture and policies';
-
-  const PROJECTS = [
-    {
-      name: 'coldlight-framework',
-      repo: 'ColdLight_Framework',
-      meta: 'python, 2026',
-      pinned: true,
-      what: 'Security assessment framework that finds the problem, proves it looked, and says plainly what it did not check.',
-      detail: 'Checks dependencies and SBOMs against OSV.dev and CISA KEV, scans code and git history for leaked secrets, audits email spoofability and web posture, runs authorized awareness campaigns and prompt-injection probes, and signs its results. Stdlib-only, exports SARIF for GitHub code scanning.',
-    },
-    {
-      name: 'jwtear',
-      repo: 'JWTear',
-      meta: 'python, 2026',
-      what: 'JWT attack toolkit: decodes, cracks weak HMAC secrets, forges tokens, and tests endpoints for alg none, RS256-to-HS256 key confusion, kid injection and unenforced expiry.',
-    },
-    {
-      name: 'authzprobe',
-      repo: 'AuthzProbe',
-      meta: 'python, 2026',
-      what: 'Finds BOLA/IDOR, missing authentication, admin functions open to normal users and mass assignment in REST APIs, from their OpenAPI spec and two user accounts.',
-    },
-    {
-      name: 'subsnipe',
-      repo: 'SubSnipe',
-      meta: 'python, 2026',
-      what: 'Subdomain takeover hunter: certificate transparency discovery, DNS-over-HTTPS resolution, wildcard filtering and fingerprints for 27 services.',
-    },
-    {
-      name: 'scanme',
-      repo: 'ScanMe',
-      meta: 'python',
-      what: 'Port scanner with SYN and connect scans, decoys, IP fragmentation, randomized port order, banner grabbing and multithreading.',
-    },
-    {
-      name: 'xsscanner',
-      repo: 'XsScanner',
-      meta: 'python',
-      what: 'Reflected XSS scanner: crawls a site, submits payloads to every form field and URL parameter, and confirms which ones would execute.',
-    },
-    {
-      name: 'winprivaudit',
-      repo: 'WinPrivAudit',
-      meta: 'powershell, 2026',
-      what: 'Read-only audit of a Windows host for privilege escalation paths: token privileges, unquoted and writable services, AlwaysInstallElevated, stored passwords and writable tasks.',
-    },
-    {
-      name: 'autoserver',
-      repo: 'autoserver',
-      meta: 'terraform, ansible',
-      what: 'Hardened AWS provisioning: KMS-encrypted S3 and EBS, GuardDuty, AWS Config rules and SSM patching, with web and database servers configured by Ansible.',
-    },
-    {
-      name: 'auto-shoot',
-      repo: 'Auto-Shoot',
-      meta: 'powershell, bash',
-      what: 'Troubleshooting toolkit for sysadmins and helpdesk on Windows and Linux: logs, services, network, packet capture, repairs and audit reports.',
-    },
-    {
-      name: 'email-scrapper',
-      repo: 'Email-Scrapper',
-      meta: 'python',
-      what: 'OSINT crawler that maps the email addresses a site exposes, including mailto links and Cloudflare-protected addresses.',
-    },
-  ];
+  const YEARS = yearsSince(...SINCE.offensive);
+  const SEC_YEARS = yearsSince(...SINCE.security);
+  const IT_YEARS = yearsSince(...SINCE.it);
 
   const PLAYBOOK = [
     ['scope', 'Agree on what is in bounds, what is not, and who to call if something breaks.'],
@@ -393,57 +219,6 @@
     'Change passwords from a clean device, starting with email and admin accounts.',
     'Write down what you saw and when: messages, file names, ransom notes, screenshots.',
     'Get help from someone who does incident response.',
-  ];
-
-  // how mentoring runs, as two mentees described it in their letters
-  const MENTORING_HOW = [
-    'I start with where you are: what you already know, and how you think through real-life scenarios.',
-    'Basics first. Hardware and software come before hacking.',
-    'Then I build a curriculum around your goals, interests, learning style and pace, split into milestones.',
-    'We meet regularly, often for a few hours: a recap of the last session, then new material, mixing theory with practical exercises and quizzes.',
-    'You rarely get a straight answer. You work it out yourself, and that is the point.',
-  ];
-
-  // Excerpts from reference letters, word for word. Contact details stay off the site.
-  const RECOMMENDATIONS = [
-    {
-      who: 'Marko Jankovic',
-      role: 'HR Manager, ExamRoom.AI',
-      note: 'reference letter',
-      quote: [
-        'Vuk is an extraordinary expert able to give you a solution you never thought of!',
-        'He can communicate the smallest technical details to engineers and the big picture to business leads.',
-        'He definitely leads by example.',
-      ],
-    },
-    {
-      who: 'Tamara Zarić',
-      role: 'mentee since november 2022, Senior Application Specialist at Gorgias',
-      note: 'letter of recommendation, august 2023',
-      quote: [
-        'It’s OK not to know some things, but in most cases you won’t just get a straight answer. He will make you get to it yourself, and without fail, you will.',
-        'Working with Vuk, there is no doubt that you would be working alongside someone incredibly knowledgeable, driven, and meticulous.',
-      ],
-    },
-    {
-      who: 'Aleksa Petrović',
-      role: 'mentee, NCR Corporation',
-      note: 'reference letter, august 2023',
-      quote: [
-        'Vuk’s approach as mentor is phenomenal.',
-        'I find Vuk’s teaching very beneficial to me as I am confident that with each new week my skills are exponentially increasing, and confidence and interest are growing bigger.',
-      ],
-    },
-  ];
-
-  // the mentoring program, in the order the CV lists it
-  const MENTORING = [
-    'networking',
-    'linux and windows administration',
-    'devops fundamentals',
-    'python programming',
-    'hands-on hacking and cyber security',
-    'data protection and compliance',
   ];
 
   // virtual files -> the command they show
@@ -500,7 +275,7 @@
     hi: 'hello', hey: 'hello', zdravo: 'hello', cao: 'hello',
     dir: 'ls', ll: 'ls', la: 'ls',
     'red-pill': 'redpill', 'blue-pill': 'bluepill',
-    cv: 'experience', resume: 'experience', work: 'experience', xp: 'experience',
+    resume: 'cv', pdf: 'cv', work: 'experience', xp: 'experience',
     project: 'projects', repos: 'projects', matrix: 'skills', wire: 'news', feed: 'news',
     mail: 'contact', email: 'contact',
     video: 'videos', yt: 'videos', 'security.txt': 'security',
@@ -518,10 +293,12 @@
   def('help', 'list commands', () => {
     line('{{m:Click a command or type it.}}');
     gap();
-    const box = group('rows key-narrow');
-    Object.entries(COMMANDS)
-      .filter(([, c]) => c.desc)
-      .forEach(([name, c]) => row('<<' + name + '>>', c.desc, box));
+    const box = group('rows');
+    const listed = Object.entries(COMMANDS).filter(([, c]) => c.desc);
+    // the name column fits the longest command (+1ch for the button's padding), so no
+    // name runs into its description; set per row so the small-screen width can't undercut it
+    const keyWidth = Math.max(...listed.map(([name]) => name.length)) + 1 + 'ch';
+    listed.forEach(([name, c]) => row('<<' + name + '>>', c.desc, box).style.setProperty('--key', keyWidth));
     gap();
     line('{{f:# tab completes, ↑ ↓ walks history, ctrl+l clears. A few commands are not on this list.}}');
   });
@@ -537,14 +314,14 @@
     line('{{f:───────────}}', '', info);
     const rows = el('div', 'key-narrow');
     info.append(rows);
-    row('name', 'Vuk Marković', rows);
-    row('crew', 'Offensive Unicorn Crew', rows);
-    row('role', 'application security engineer, penetration tester, redops, content creator', rows);
-    row('now', 'IT Security Engineer at cadooz GmbH', rows);
-    row('focus', 'web, network and api pentesting, appsec, social engineering, cloud security', rows);
-    row('base', 'Belgrade, Serbia', rows);
+    row('name', PROFILE.name, rows);
+    row('crew', PROFILE.crew, rows);
+    row('role', PROFILE.role, rows);
+    row('now', PROFILE.now, rows);
+    row('focus', PROFILE.focus, rows);
+    row('base', PROFILE.city + ', ' + PROFILE.country, rows);
     row('uptime', IT_YEARS + 'y in IT, ' + SEC_YEARS + 'y in security, ' + YEARS + 'y offensive. see <<experience>>', rows);
-    row('motto', 'hack to secure', rows);
+    row('motto', PROFILE.motto, rows);
     row('stack', STACK_COUNT + ' packages, see <<stack>>', rows);
     row('theme', document.body.dataset.theme + ', switch with <<theme>>', rows);
     const sw = el('div', 'swatches');
@@ -564,16 +341,13 @@
     line('hack {{k:--to}} secure [{{k:--red}}] [{{k:--blue}}]', 'indent');
     gap();
     line('{{head:DESCRIPTION}}');
-    line('I break into web applications, networks and infrastructure for a living, so attackers don\'t get there first. Right now I\'m an IT security engineer at cadooz GmbH. I run web application and infrastructure penetration tests there, and I look after the defenses those tests are aimed at: the WAF and servers, vulnerability and code scanning with Qualys and SonarQube, detection with QRadar, Graylog and Darktrace, and endpoint and web security with Trend Micro, Zscaler and ThreatAware.', 'indent para');
-    line('I came up through the infrastructure. I started on a help desk in 2016, moved into system and network administration, and spent 2018 to 2020 as a cyber security analyst. Knowing how networks are built and run is still the foundation of how I attack them.', 'indent para');
-    line('Since 2020 my work has been offensive. As an ethical hacker on the red team at Zoneman, I handled recon, user enumeration, network scanning, sniffing and phishing campaigns, and wrote client reports. As a penetration tester at ExamRoom.AI, I tested web applications, network infrastructure and AWS, ran monthly phishing and social engineering exercises, wrote security architecture and policy, and mentored junior testers.', 'indent para');
-    line('Outside work I mentor people learning security from scratch, build open source tooling like the ColdLight assessment framework, and publish as Offensive Unicorn Crew. The aim stays the same: hack to secure.', 'indent para');
+    ABOUT.forEach((p) => line(p, 'indent para'));
     gap();
     line('{{head:OPTIONS}}');
     const opts = el('div', 'indent');
     output.append(opts);
-    row('--red', 'web application, api and infrastructure pentesting, social engineering, osint', opts).classList.add('key-narrow');
-    row('--blue', 'waf, siem and edr, vulnerability management, security policy, awareness training', opts).classList.add('key-narrow');
+    row('--red', SIDES.red, opts).classList.add('key-narrow');
+    row('--blue', SIDES.blue, opts).classList.add('key-narrow');
     gap();
     line('{{head:SEE ALSO}}');
     line('<<experience|experience(1)>>  <<skills|skills(1)>>  <<projects|projects(1)>>  <<contact|contact(1)>>', 'indent');
@@ -596,7 +370,7 @@
     edu.append(el('span', 'when', 'education'));
     const eduBody = el('div');
     edu.append(eduBody);
-    line('{{b:Singidunum University}}  {{m:Software and Data Engineering}}', '', eduBody);
+    EDUCATION.forEach((e) => line('{{b:' + e.school + '}}  {{m:' + e.field + '}}', '', eduBody));
 
     const certs = group('xp');
     certs.append(el('span', 'when', 'certifications'));
@@ -614,7 +388,7 @@
     train.append(el('span', 'when', 'training'));
     const trainBody = el('div');
     train.append(trainBody);
-    plain('TryHackMe, TCM Security, Burp Suite Academy, Splunk, GNS3, the Intigriti bug bounty program, and home labs every day.', 'pt m', trainBody);
+    plain(TRAINING, 'pt m', trainBody);
 
     const talks = group('xp');
     talks.append(el('span', 'when', 'interviews'));
@@ -629,7 +403,12 @@
     line('Marko Jankovic, HR Manager at ExamRoom.AI, and two mentees.  <<recommendations|read them>>', 'pt', refsBody);
 
     gap();
-    line('{{f:# what that adds up to:}} <<skills>>  {{f:what i build:}} <<projects>>');
+    line('{{f:# what that adds up to:}} <<skills>>  {{f:what i build:}} <<projects>>  {{f:printable:}} <<cv>>');
+  });
+
+  def('cv', 'the cv as a page: read, print or save as pdf', () => {
+    line('{{m:The same experience, skills and projects as one plain page, for reading, printing or saving as a PDF.}}');
+    line('[[/cv|offsecvukmarkovic.com/cv]]');
   });
 
   def('skills', 'skill matrix', () => {
