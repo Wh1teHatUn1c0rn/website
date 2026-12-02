@@ -154,6 +154,150 @@ p { margin: 0 0 12px; max-width: 78ch; }
   .pairs dd { margin-bottom: 8px; }
 }
 
+/* ---------------- intro: "profiling" over a broken broadcast ----------------
+   cv.js adds html.intro-on before the first paint and removes it when done.
+   If the script never finishes, the page shows itself after 6s anyway. */
+
+html.intro-on body { visibility: hidden; animation: intro-failsafe 0s 6s forwards; }
+@keyframes intro-failsafe { to { visibility: visible; } }
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  visibility: visible;
+  overflow: hidden;
+  background: var(--void);
+  color: var(--text);
+  font: 400 13.5px / 1.6 var(--mono);
+  transition: opacity 0.45s ease;
+}
+.intro.out { opacity: 0; }
+.intro canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.11;
+  image-rendering: pixelated;
+}
+.intro::after { /* scanlines and a vignette */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.32) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.6));
+}
+.intro.burst canvas { opacity: 0.3; }
+.intro.burst .intro-chyron,
+.intro.burst .intro-title {
+  transform: translateX(-7px);
+  text-shadow: 2px 0 rgba(238, 65, 48, 0.75), -2px 0 rgba(120, 200, 255, 0.6);
+}
+
+.intro-bug {
+  position: absolute;
+  top: 22px;
+  left: 26px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font: 700 12px / 1 var(--mono);
+}
+.intro-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  background: #9b1919;
+  color: #fff;
+}
+.intro-live::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: intro-pulse 1s steps(1) infinite;
+}
+@keyframes intro-pulse { 50% { opacity: 0.25; } }
+
+.intro-console {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: min(600px, 86vw);
+  transform: translate(-50%, -50%);
+}
+.intro-title {
+  margin: 0 0 18px;
+  font: 700 clamp(20px, 3.4vw, 30px) / 1.2 var(--display);
+  font-stretch: 112.5%;
+  letter-spacing: -0.02em;
+}
+.intro-caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.95em;
+  margin-left: 6px;
+  vertical-align: -0.1em;
+  background: var(--accent);
+  animation: intro-pulse 0.9s steps(1) infinite;
+}
+.intro-log { min-height: 8em; }
+.intro-row { margin: 0; white-space: pre; }
+.intro-k { color: var(--faint); }
+.intro-v { color: var(--accent); }
+.intro-bar { height: 2px; margin-top: 16px; background: var(--rule); }
+.intro-bar i { display: block; width: 0; height: 100%; background: var(--accent); }
+
+.intro-chyron {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10vh;
+  display: flex;
+  align-items: stretch;
+  border-block: 1px solid var(--rule);
+  background: rgba(7, 6, 13, 0.88);
+}
+.intro-tag {
+  flex: none;
+  padding: 11px 16px;
+  color: #fff;
+  font: 700 12.5px / 1.4 var(--mono);
+}
+.intro-tag.tone-red { background: #9b1919; }
+.intro-tag.tone-amber { background: #8a5a12; }
+.intro-tag.tone-accent { background: #4b3a99; }
+.intro-strip {
+  min-width: 0;
+  padding: 10px 18px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+}
+.intro-where { margin-right: 1.5ch; color: var(--muted); }
+.intro-skip {
+  position: absolute;
+  right: 26px;
+  bottom: 18px;
+  margin: 0;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .intro-chyron { flex-direction: column; bottom: 12vh; }
+  .intro-tag { padding: 6px 14px; }
+  .intro-strip { white-space: normal; }
+  .intro-row { white-space: pre-wrap; font-size: 12px; }
+}
+
 /* ---------------- print: white A4, nothing interactive ---------------- */
 
 @page { size: A4; margin: 14mm 15mm; }
@@ -161,7 +305,8 @@ p { margin: 0 0 12px; max-width: 78ch; }
   :root { --text: #111; --muted: #444; --faint: #666; --rule: #ccc; --accent: #3d2a99; }
   html, body { background: #fff; }
   body { max-width: none; padding: 0; font-size: 9pt; line-height: 1.42; }
-  .bar, .foot { display: none; }
+  .bar, .foot, .intro { display: none !important; }
+  html.intro-on body { visibility: visible; animation: none; }
   .head { padding: 0 0 10px; }
   .head h1 { font-size: 22pt; }
   .head .title { margin-top: 8px; font-size: 10.5pt; }

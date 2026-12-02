@@ -142,6 +142,8 @@ const cvHtml = `<!doctype html>
   <meta property="og:image" content="${esc(LINKS.site)}og.png">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="cv.css">
+  <!-- not deferred: it hides the page for the intro before the first paint -->
+  <script src="cv.js"></script>
   ${personBlock('  ').trimStart()}
 </head>
 <body>
@@ -164,7 +166,7 @@ const cvHtml = `<!doctype html>
   </header>
 
   <main>${section('profile', 'Profile', profile.map((p) => `      <p>${t(p)}</p>`).join('\n'))}
-${section('experience', 'Experience', experience)}
+${section('experience', 'Experience highlights', experience)}
 ${section('skills', 'Skills', skills)}
 ${section('projects', 'Open source', projects)}
 ${section('credentials', 'Certifications and education', credentials)}
@@ -174,7 +176,6 @@ ${section('recommendations', 'Recommendations', recommendations)}
   <footer class="foot">
     <p>The same content lives in the terminal at <a href="/">${esc(host(LINKS.site))}</a>. Type <code>help</code> there.</p>
   </footer>
-  <script src="cv.js" defer></script>
 </body>
 </html>
 `;

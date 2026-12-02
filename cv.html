@@ -16,6 +16,8 @@
   <meta property="og:image" content="https://www.offsecvukmarkovic.com/og.png">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="cv.css">
+  <!-- not deferred: it hides the page for the intro before the first paint -->
+  <script src="cv.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -90,7 +92,7 @@
     </section>
 
     <section aria-labelledby="experience">
-      <h2 id="experience">Experience</h2>
+      <h2 id="experience">Experience highlights</h2>
       <article class="entry">
         <p class="when">dec 2023 – now</p>
         <div>
@@ -275,6 +277,5 @@
   <footer class="foot">
     <p>The same content lives in the terminal at <a href="/">offsecvukmarkovic.com</a>. Type <code>help</code> there.</p>
   </footer>
-  <script src="cv.js" defer></script>
 </body>
 </html>
