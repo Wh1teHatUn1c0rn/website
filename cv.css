@@ -156,9 +156,9 @@ p { margin: 0 0 12px; max-width: 78ch; }
 
 /* ---------------- intro: "profiling" over a broken broadcast ----------------
    cv.js adds html.intro-on before the first paint and removes it when done.
-   If the script never finishes, the page shows itself after 6s anyway. */
+   If the script never finishes, the page shows itself after 9s anyway. */
 
-html.intro-on body { visibility: hidden; animation: intro-failsafe 0s 6s forwards; }
+html.intro-on body { visibility: hidden; animation: intro-failsafe 0s 9s forwards; }
 @keyframes intro-failsafe { to { visibility: visible; } }
 
 .intro {
@@ -170,7 +170,7 @@ html.intro-on body { visibility: hidden; animation: intro-failsafe 0s 6s forward
   background: var(--void);
   color: var(--text);
   font: 400 13.5px / 1.6 var(--mono);
-  transition: opacity 0.45s ease;
+  transition: opacity 0.6s ease;
 }
 .intro.out { opacity: 0; }
 .intro canvas {

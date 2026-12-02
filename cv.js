@@ -1,13 +1,10 @@
-/* cv page: a short "profiling" intro (once per visit), and the print button.
+/* cv page: a "profiling" intro on every visit, and the print button.
    Loaded in <head> without defer, so it can hide the page before the first paint;
-   cv.css reveals the page after 6s whatever happens here. */
+   cv.css reveals the page after 9s whatever happens here. */
 (() => {
-  const KEY = 'ouc-cv-intro';
   const html = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seen = true;
-  try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) { /* storage off: skip the intro */ }
-  const play = !reduce && !seen && !window.matchMedia('print').matches;
+  const play = !reduce && !window.matchMedia('print').matches;
   if (play) html.classList.add('intro-on');
 
   // Well-known attacks, for visitors who have not loaded today's headlines in the terminal.
@@ -22,6 +19,7 @@
     ['2010', 'malware', 'amber', 'Stuxnet worm sabotages uranium enrichment centrifuges in Iran'],
   ];
   const TONES = ['red', 'amber', 'accent'];
+  const LEADS = ['Breaking news.', 'This just in.', 'Reports are coming in.', 'Developing story.', ''];
 
   // today's headlines from the terminal's cache when there are any, else the archive
   function headlines() {
@@ -46,18 +44,79 @@
     return n;
   };
 
+  /* ---------------- sound: radio static, and synthesized reporters reading the headlines.
+     Browsers only allow sound after a click or key press, unless they say autoplay is fine. */
+
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const canSpeak = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+  const sound = { on: false, ac: null, src: null, gain: null };
+
+  function soundStart() {
+    if (sound.on || !AC) return;
+    try {
+      const ac = new AC();
+      const buf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const src = ac.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      const band = ac.createBiquadFilter(); // a tinny, radio-like band
+      band.type = 'bandpass';
+      band.frequency.value = 1700;
+      band.Q.value = 0.7;
+      const gain = ac.createGain();
+      gain.gain.value = 0.03;
+      src.connect(band).connect(gain).connect(ac.destination);
+      src.start();
+      if (ac.state === 'suspended') ac.resume();
+      Object.assign(sound, { on: true, ac, src, gain });
+    } catch (e) { /* no sound, the intro still runs */ }
+  }
+
+  function crackle() {
+    if (!sound.on) return;
+    const t = sound.ac.currentTime, g = sound.gain.gain;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(0.11, t);
+    g.linearRampToValueAtTime(0.03, t + 0.3);
+  }
+
+  function speak(item) {
+    if (!sound.on || !canSpeak) return;
+    const synth = window.speechSynthesis;
+    synth.cancel(); // the signal breaks: the previous reporter is cut off
+    const lead = LEADS[Math.floor(Math.random() * LEADS.length)];
+    const u = new SpeechSynthesisUtterance((lead ? lead + ' ' : '') + item.title);
+    const voices = synth.getVoices().filter((v) => /^en/i.test(v.lang));
+    if (voices.length) u.voice = voices[Math.floor(Math.random() * voices.length)];
+    u.lang = (u.voice && u.voice.lang) || 'en-US';
+    u.rate = 1.05 + Math.random() * 0.15;
+    u.pitch = 0.8 + Math.random() * 0.4;
+    u.volume = 0.6;
+    synth.speak(u);
+  }
+
+  function soundStop() {
+    if (canSpeak) window.speechSynthesis.cancel();
+    if (!sound.on) return;
+    try { sound.src.stop(); sound.ac.close(); } catch (e) { /* already stopped */ }
+    sound.on = false;
+  }
+
+  /* ---------------- the intro */
+
   function intro() {
-    try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* fine */ }
     const count = (sel) => document.querySelectorAll(sel).length;
     const name = (document.querySelector('h1')?.textContent || '').toLowerCase();
     const LOG = [
-      [450, 'identity', 'resolved'],
-      [900, 'experience', count('.entry') + ' roles'],
-      [1350, 'open source', count('.projects li') + ' repositories'],
-      [1800, 'recommendations', count('.quote') + ' letters'],
-      [2350, 'compiling cv', 'done'],
+      [700, 'identity', 'resolved'],
+      [1500, 'experience', count('.entry') + ' roles'],
+      [2300, 'open source', count('.projects li') + ' repositories'],
+      [3100, 'recommendations', count('.quote') + ' letters'],
+      [4100, 'compiling cv', 'done'],
     ];
-    const DONE = 3100, FADE = 450, SWAP = 680;
+    const DONE = 5000, FADE = 600, SWAP = 1150, BAR = 4100;
 
     const box = el('div', 'intro');
     box.setAttribute('aria-hidden', 'true');
@@ -80,26 +139,30 @@
     const strip = el('span', 'intro-strip');
     strip.append(where, head);
     chy.append(tag, strip);
-    box.append(canvas, bug, con, chy, el('p', 'intro-skip', 'click or press any key to skip'));
+    const hint = el('p', 'intro-skip', AC ? 'click for sound, esc to skip' : 'esc to skip');
+    box.append(canvas, bug, con, chy, hint);
     document.body.append(box);
 
     const ctx = canvas.getContext('2d');
     const img = ctx.createImageData(canvas.width, canvas.height);
     const news = headlines();
-    let n = 0, raf = 0, last = 0, ended = false;
+    let current = news[0], raf = 0, last = 0, ended = false;
     const timers = [];
     const later = (fn, ms) => timers.push(setTimeout(fn, ms));
     const t0 = performance.now();
 
     function show(item) {
+      current = item;
       tag.textContent = item.tag;
       tag.className = 'intro-tag tone-' + (TONES.includes(item.tone) ? item.tone : 'accent');
       where.textContent = item.where;
       head.textContent = item.title;
+      speak(item);
     }
-    // a signal break: brighter static and a torn frame, at most twice a second
+    // a signal break: brighter static, a torn frame and a crackle, about once a second
     function glitch(swap) {
       box.classList.add('burst');
+      crackle();
       later(() => { if (swap) swap(); }, 90);
       later(() => box.classList.remove('burst'), 180);
     }
@@ -115,19 +178,38 @@
         d[i + 3] = 255;
       }
       ctx.putImageData(img, 0, 0);
-      bar.firstChild.style.setProperty('width', Math.min(100, ((now - t0) / 2400) * 100).toFixed(1) + '%');
+      bar.firstChild.style.setProperty('width', Math.min(100, ((now - t0) / BAR) * 100).toFixed(1) + '%');
     }
 
     function end(fast) {
       if (ended) return;
       ended = true;
       timers.forEach(clearTimeout);
+      soundStop();
       html.classList.remove('intro-on');
       box.classList.add('out');
-      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((e) => window.removeEventListener(e, skip, true));
+      window.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('pointerdown', onGesture, true);
       setTimeout(() => { cancelAnimationFrame(raf); box.remove(); }, fast ? 160 : FADE);
     }
-    function skip() { end(true); }
+    // a click or key turns the sound on; it no longer dismisses the intro. Esc skips it.
+    function onGesture() {
+      if (ended || sound.on) return;
+      soundStart();
+      if (sound.on) {
+        hint.textContent = 'sound on, esc to skip';
+        speak(current);
+      }
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') end(true);
+      else onGesture();
+    }
+
+    // where the browser already allows sound, start it without waiting for a click
+    try {
+      if (navigator.getAutoplayPolicy && navigator.getAutoplayPolicy('audiocontext') === 'allowed') onGesture();
+    } catch (e) { /* unknown policy: wait for a click */ }
 
     show(news[0]);
     raf = requestAnimationFrame(frame);
@@ -142,8 +224,10 @@
     }, at));
     later(() => glitch(), DONE - 160);
     later(() => end(false), DONE);
-    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((e) => window.addEventListener(e, skip, true));
+    window.addEventListener('keydown', onKey, true);
+    window.addEventListener('pointerdown', onGesture, true);
     window.addEventListener('beforeprint', () => { end(true); box.remove(); });
+    window.addEventListener('pagehide', soundStop);
   }
 
   function ready() {
